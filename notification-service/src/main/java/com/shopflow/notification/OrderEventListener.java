@@ -17,7 +17,7 @@ public class OrderEventListener {
         this.handler = handler;
     }
 
-    @KafkaListener(topics = OrderEvent.TOPIC)
+    @KafkaListener(topics = OrderEvent.TOPIC, groupId = "${spring.kafka.consumer.group-id:notification-service}")
     public void onMessage(String payload) throws JsonProcessingException {
         handler.handle(json.readValue(payload, OrderEvent.class));
     }

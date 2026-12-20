@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package shopflow.inventory.v1;
+
+option java_multiple_files = true;
+option java_package = "com.shopflow.contracts.inventory";
+
+// Stock reservations. Every call is keyed by order_id so retries are safe.
+service InventoryService {
+  // Reserve all lines of an order, or none of them.
+  rpc Reserve(ReserveRequest) returns (ReserveResponse);
+  // Give back the stock held for an order (compensation). Releasing twice is a no-op.
+  rpc Release(ReleaseRequest) returns (ReleaseResponse);
+  rpc GetStock(GetStockRequest) returns (GetStockResponse);
+}
+
+message OrderLine {
+  string sku = 1;
+  int32 quantity = 2;
+}
+
+message ReserveRequest {
+  string order_id = 1;
+  repeated OrderLine lines = 2;
+}
+
+message ReserveResponse {
+  bool reserved = 1;
+  // Set when reserved is false.
+  string reason = 2;
+  // Unit prices at reservation time, in cents, keyed by SKU.
+  map<string, int64> unit_price_cents = 3;
+}
+
+message ReleaseRequest {
+  string order_id = 1;
+}
+
+message ReleaseResponse {
+  bool released = 1;
+}
+
+message GetStockRequest {
+  string sku = 1;
+}
+
+message GetStockResponse {
+  string sku = 1;
+  int32 available = 2;
+}

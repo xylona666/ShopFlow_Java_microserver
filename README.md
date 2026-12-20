@@ -1,6 +1,6 @@
 # ShopFlow — event-driven order processing
 
-[![ci](https://github.com/xylona666/shopflow-microservices/actions/workflows/ci.yml/badge.svg)](https://github.com/xylona666/shopflow-microservices/actions/workflows/ci.yml)
+[![ci](https://github.com/xylona666/ShopFlow_Java_microserver/actions/workflows/ci.yml/badge.svg)](https://github.com/xylona666/ShopFlow_Java_microserver/actions/workflows/ci.yml)
 
 Three Spring Boot microservices that take an online order, reserve stock, and notify the customer. They talk over **gRPC** (synchronous, when the answer is needed right away) and **Kafka** (asynchronous, when it isn't), and each one owns its own **PostgreSQL** database.
 

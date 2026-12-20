@@ -1,0 +1,37 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/orders}
+    username: ${DATABASE_USER:shopflow}
+    password: ${DATABASE_PASSWORD:shopflow}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+inventory:
+  grpc-target: ${INVENTORY_GRPC_TARGET:localhost:9090}
+  deadline-ms: 2000
+outbox:
+  poll-interval-ms: 500
+  batch-size: 100
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+---
+spring:
+  mvc:
+    problemdetails:
+      enabled: true
